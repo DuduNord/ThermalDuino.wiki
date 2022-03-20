@@ -12,3 +12,12 @@ The system is based on an ESP32 that has wifi. It could then send/receive some i
 It could also use the wifi to synchronise the RTC clock through a public server.
 For some case where there is no wifi, the system could generate its own wifi to be able to connect a smartphone/laptop to the system, through a dedicated server, to programm some parameters "online".
 It could be also useful to use a LORA link to push some message to a remote server (another ESP32) that would have its internet connection. This would not allow a "real" time communication but can be used to remotely programm/check the system.
+
+# KNOB MENU
+The rotary knob menu would be described like this : 
+1. INFORMATION
+1. VALVE POSITION
+1. CONFIGURATION
+
+# NEXTION DISPLAY MENU
+The display will be a bit more complicated as it has to interract with the ESP32 but also will be used to display some information requested by the rotary knob. It may need a dedicated wiki page.
