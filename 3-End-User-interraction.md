@@ -16,8 +16,13 @@ It could be also useful to use a LORA link to push some message to a remote serv
 # KNOB MENU
 The rotary knob menu would be described like this : 
 1. INFORMATION
+Will say and show on the display the different temperature and the position of the valves. 
 1. VALVE POSITION
+Will say one after each other the valve names (solat, floor, radiator, main water, etc) and will blink the corresponding LED(s). If the breadboard is not connected, it will say that the LED is not connected.
 1. CONFIGURATION
+This will be a list of all possible basic configurations like temperature setup, starto or stop the different functions, force some pumps etc. There will be an advanced menu at the end of the basic menu
+
+To go out of a menu and go to the higher level, a long press will be possible at any time. A short + a long press will go to the highest level menu.
 
 # NEXTION DISPLAY MENU
 The display will be a bit more complicated as it has to interract with the ESP32 but also will be used to display some information requested by the rotary knob. It may need a dedicated wiki page.
