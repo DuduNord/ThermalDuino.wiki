@@ -1,12 +1,15 @@
 The electronic is based on 3 boards and 3 MCU. It is also connected to a big Nextion display to ease the HMI.
 
-1. MAIN CPU 
+1. MAIN CPU
+
 The main CPU is an ESP32 WROOM board. It does manage all the regulation, and some communication.
 
 2. SENSOR ARDUINO 
+
 The medium board is with a Arduino ProMicro that manage the temperature sensors (few DS18B20, one per pin and the 2 MAX31865 for PT1000) and the communication with the wood boiler (RX only). This Arduino is connected to the ESP32 as an I2C slave. 
 
 3. MOTOR CONTROL ARDUINO
+
 The low level board is the main power board. It does handle all the pumps and mixing valves. It does also communicate with ESP32 through the same I2C bis, also as a slave. The Arduino does also manage the bidir LIN interface with the remote thermostat and reporte different info to and from the thermostat. The power functions are:
 * Main pump power (3 in my system). This pump has 3 speeds (selected manually) and could consume around 70W from the main power grid (230v ac in my case). The Arduino does turn it ON trough a triac+opto.
 * Mixing valve (2 in my system). This kind of valve is a low power one, around 4w, then low speed. There is 2 directions, to open and close, so 3 wires + the earth. Thanks to the low current (4W under 230vAc), the motor can be drivent a solid state relay. Each direction then does use such electronic relay that already integrate the galvanic isolation.
@@ -16,6 +19,7 @@ The low level board is the main power board. It does handle all the pumps and mi
 * ZeroCrossingDetection (ZCD). To get everything synchronised with the main AC grid, we need a ZCD. Thanks to the schematic from this website "https://dextrel.net/dextrel-start-page/design-ideas-2/mains-zero-crossing-detector".
 
 4. THERMOSTAT
+
 Regarding the remote thermostat, this is a baord that I have to make to fit into the initial board with the initial cover. It does have 3 REDs LEDs, a temperature sensor and a potentiometers. It also have a communication based on a trasnformer + some digital ASK/FSK on top. As I did not have the protocole and the way to use it, I made mine. The link has to deliver the power from the main system to the remote thermostat through only 2 wires (no way to add more cable). So I had to use a LIN interface. And then I bring some other things
 * The temperature sensor has been placed at the same location and is a simple DS18B20
 * The MCU is a new ATTINY1614 that is really simple to use through its single wire programming protocole
